@@ -1,0 +1,21 @@
+name: POP Warming Job
+
+# This tells the runner WHEN to wake up
+on:
+  schedule:
+    # This weird string means "Run at minute 0 past every hour" (e.g., 1:00, 2:00, 3:00)
+    - cron: '0 * * * *'
+  # This line allows you to click a button to run it manually whenever you want
+  workflow_dispatch: 
+
+# This tells the runner WHAT to do
+jobs:
+  warm-the-cache:
+    # This is the "Runner" - a fresh Ubuntu Linux computer
+    runs-on: ubuntu-latest 
+
+    steps:
+      - name: Hit the homepage to warm it up
+        # 'curl' is a command line tool that visits a website. 
+        # Replace 'https://yourwebsite.com' with your actual website URL!
+        run: curl -s -o /dev/null https://pauldenny.in
